@@ -35,6 +35,11 @@ Feature: Restrict access by an H5P milestone
     And I set the field "min" to "80"
     And I press "Save and return to course"
     Then I should see "at least 80 % in Leaves & roots"
+    And I am on the "Next chapter" "page activity editing" page
+    And I expand all fieldsets
+    And the field "min" matches value "80"
+    And I press "Save and return to course"
+    And I should see "at least 80 % in Leaves & roots"
     And I log out
     And I am on the "BIO" "course" page logged in as ada
     And I should not see "Next chapter" in the "region-main" "region"

@@ -37,7 +37,7 @@ M.availability_icpro.form.initInner = function(activities) {
  * @return {Object|null}
  */
 M.availability_icpro.form.find = function(id) {
-    return Y.Array.find(this.activities, function(activity) {
+    return this.activities.find(function(activity) {
         return activity.id === id;
     });
 };
