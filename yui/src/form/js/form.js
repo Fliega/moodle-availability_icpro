@@ -2,7 +2,10 @@
  * Form of the condition "H5P milestone".
  *
  * @module moodle-availability_icpro-form
+ * @copyright 2026 Fliega {@link https://github.com/Fliega}
+ * @license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+/* eslint-disable camelcase */ // Moodle asks for this name.
 M.availability_icpro = M.availability_icpro || {};
 
 /**
