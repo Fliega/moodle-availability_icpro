@@ -1,82 +1,59 @@
-# Restriction by H5P milestone
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.svg"><img src="docs/images/hero-light.svg" width="100%" alt="Four of five answers in the H5P Practice: The leaf are right. The dial shows 80 percent, and the door to the next chapter opens."></picture>
 
-Open the next activity when a learner has reached something in an H5P. For example:
+<p align="center">
+<a href="https://github.com/Fliega/moodle-availability_icpro/releases"><img src="docs/images/button-download.svg" width="124" alt="Download"></a>
+<a href="https://github.com/Fliega/moodle-local_icpro"><img src="docs/images/button-main.svg" width="164" alt="The main plugin"></a>
+</p>
 
-- "You reach at least 80 % in the exam"
-- "You reach 100 % in this one question"
-- "You watch at least 85 % of the video"
+An activity in Moodle can wait until a learner has reached something in an H5P. Learners read what they have to do, for example:
 
-This is a small add-on for [Interactive Content Pro](https://github.com/Fliega/moodle-local_icpro). You need both plugins.
+> You reach at least 80 % in Practice: The leaf
+>
+> You reach at least 100 % in "Which pigment absorbs most light in a leaf?" of Practice: The leaf
+>
+> You watch at least 85 % of the video in Film: Inside a leaf
 
-[![CI](https://github.com/Fliega/moodle-availability_icpro/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Fliega/moodle-availability_icpro/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/Fliega/moodle-availability_icpro?include_prereleases&label=release)](https://github.com/Fliega/moodle-availability_icpro/releases)
-![Moodle 4.5 to 5.3](https://img.shields.io/badge/Moodle-4.5%20to%205.3-f98012)
-[![License: GPL v3 or later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
+Turn a rule around with *must not*, and extra help appears only for those who are below 50 %.
 
-![The restriction in the settings of an activity](docs/screenshots/form.png)
+**It is an add-on.** It needs [Interactive Content Pro](https://github.com/Fliega/moodle-local_icpro), which reads the results of the
+H5P, and does nothing without it.
 
-## How to use it
+### One restriction, four fields
 
-1. Open the settings of the activity or section that should wait.
-2. Under *Restrict access*, choose *Add restriction...* and then *H5P milestone*.
-3. Choose the H5P, the whole H5P or one question, what counts (*Result* or *Watched video*), and the smallest percentage.
-4. Save.
+Under *Restrict access* of the waiting activity, choose *Add restriction...* and *H5P milestone*.
 
-Learners read what they have to do. In a protected activity, single questions count as soon as they are answered, except in exams
-with one hand-in at the end.
+<img src="docs/screenshots/form.png" width="640" alt="The restriction: the H5P, one question or the whole H5P, result or watched video, and the smallest percentage">
 
-You can also turn a rule around with *must not*, for example to show extra help to those who are below 50 %.
+### Before you rely on it
 
-## Compatibility
+- **Watched video is not for exams.** The browser reports it. It is limited by the time that has passed, but it can be faked.
+- Videos count only with *Record steps for heatmap and replay* switched on in Interactive Content Pro.
+- Single questions of a protected activity count at once, except in exams with one hand-in at the end.
+- If you delete the H5P, the waiting activity stays closed until you change the rule. Copies and restored courses keep the rule and
+  use the H5P of the new course.
 
-| | |
-| --- | --- |
-| Component | `availability_icpro` |
-| Folder | `availability/condition/icpro` |
-| Moodle | 4.5 LTS to 5.3 LTS |
-| PHP | 8.1 or later, as your Moodle version needs it |
-| Needs | [`local_icpro`](https://github.com/Fliega/moodle-local_icpro) 1.0.0 or later |
+### Install
+
+Moodle 4.5 to 5.3. Install Interactive Content Pro 1.0.0 or later first, then upload the
+[ZIP](https://github.com/Fliega/moodle-availability_icpro/releases) under *Site administration > Plugins > Install plugins*. By hand,
+the folder is `availability/condition/icpro` (from 5.1 `public/availability/condition/icpro`).
 
 ## Quality
 
-Version 1.0.0:
+<details>
+<summary>6 unit tests and one browser test from the form to the open page. Not tried in the Moodle app, Firefox or Safari.</summary>
 
-| What | How much |
-| --- | --- |
+<br>
+
+| What | How much (version 1.0.0) |
+|---|---|
 | Unit tests | 6 tests with 34 checks, on Moodle 4.5 and 5.3 with PostgreSQL |
-| Browser tests | 1 scenario with 35 steps in Chrome, on Moodle 4.5 and 5.3: from the form to the open page |
+| Browser tests | 1 scenario with 35 steps in Chrome, on Moodle 4.5 and 5.3 |
 
-Not tested: the Moodle app, Firefox and Safari. Tests cannot replace a trial on your own site.
+These are small numbers for a small plugin. Try it on your own site first; the [test plan](docs/TEST_PLAN.md) shows how.
 
-You want to repeat the tests? The steps are in the [test plan](docs/TEST_PLAN.md).
+</details>
 
-## Installation
+---
 
-1. Install [Interactive Content Pro](https://github.com/Fliega/moodle-local_icpro) first.
-2. Download the ZIP file from the [releases page](https://github.com/Fliega/moodle-availability_icpro/releases) and upload it under
-   *Site administration > Plugins > Install plugins*. Or copy the folder to `availability/condition/icpro` (in Moodle 5.1 and
-   later: `public/availability/condition/icpro`).
-3. Open *Site administration > Notifications* and finish the installation.
-
-## Good to know
-
-- The watched share of a video is reported by the browser. It is limited by the time that has passed, but do not use it for exams.
-- Videos count only when the H5P opens in the player of Interactive Content Pro. Switch on *Record steps for heatmap and replay*.
-- If you delete the H5P, the waiting activity stays closed until you change the restriction.
-- Copies, backups and restored courses keep the restriction. It then points to the H5P in the new course.
-
-## Privacy
-
-The plugin stores no personal data. Results belong to Interactive Content Pro.
-
-## Questions and help
-
-- Something does not work, or you have an idea: [SUPPORT.md](SUPPORT.md)
-- You found a security problem: [SECURITY.md](SECURITY.md)
-- You want to help: [CONTRIBUTING.md](CONTRIBUTING.md)
-- What is new: [CHANGELOG.md](CHANGELOG.md)
-
-## License
-
-Copyright 2026 [Fliega](https://github.com/Fliega). Licensed under the [GNU General Public License v3 or later](LICENSE).
-Use at your own risk.
+Stores no personal data | [Changes](CHANGELOG.md) | [Help](SUPPORT.md) | [Security](SECURITY.md) | [Contribute](CONTRIBUTING.md) | [GPL v3 or later](LICENSE), by [Fliega](http://fliega.com), no warranty
