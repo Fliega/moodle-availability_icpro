@@ -1,4 +1,4 @@
-# Listing for the Moodle plugins directory
+# Listing for the Moodle Marketplace
 
 ## Name
 
@@ -6,35 +6,37 @@ Restriction by H5P milestone
 
 ## Short summary
 
-Restrict access in Moodle by H5P: open an activity when a student reaches a result, answers one question right or watches enough of a video. Needs Interactive Content Pro.
+Restrict access in Moodle by H5P result: open an activity when a student reaches a percentage, gets one question right or has watched enough of a video. Add-on that requires local_icpro. For Moodle 4.5 to 5.3.
 
 ## Description
 
-Do you want students to finish an H5P before they go on? This plugin adds one more choice to Restrict access: H5P milestone.
+`Access restriction [availability/condition/icpro]`
 
-- At least 80 % in an H5P
-- A right answer in one special question
-- At least 85 % of a video watched
+"Not available unless you reach 80 % in Practice: The leaf." This adds an H5P result to the access restrictions of Moodle, next to date, grade and group. It is an add-on: **local_icpro** (Interactive Content Pro for H5P) is required, so install that plugin first.
 
-Students read on the course page what they have to do. You can turn a rule around to offer extra help to students with a low result.
+**Highlights**
 
-### Quick start
+- **Whole H5P**: open an activity or section when a student reaches the percentage you set
+- **Single question**: make the next step depend on the one question that matters most
+- **Video watched**: open the next page after 85 percent of the film, for example
+- **Best attempt counts**: a weaker try later does not close anything again
+- **Extra help**: turn the rule around and show an explanation only to those below 50 percent
+- **Clear message**: students read what is missing right below the locked activity
+- **Course copies**: the rule goes along and uses the H5P of the new course
+- **Works with**: local_icpro supplies the results and also adds exams, live quizzes and rubric grading to H5P. It runs without this add-on too
 
-1. Install Interactive Content Pro (local_icpro) and this plugin.
-2. Open the settings of an activity, go to Restrict access and add H5P milestone.
-3. Choose the H5P and the percentage.
+*Limits: Good for a learning path, not for an exam. Not yet tried in the Moodle app, Firefox or Safari.*
 
-### Please know
+## Pictures
 
-The watched share of a video comes from the browser. It is good for learning paths, but not for exams.
+The first picture is the header drawing of the README as a still PNG. The others are screenshots of a running Moodle, in this order:
 
-### Privacy
-
-The plugin stores no personal data.
-
-### Suite
-
-- local_icpro, Interactive Content Pro: exams, grading, live quizzes and analytics for H5P. Mandatory.
+1. Four of five answers in the H5P Practice: The leaf are right. The dial shows 80 percent, and the door to the next chapter opens.
+2. A plant biology course as a learner sees it. Chapter 2 is locked, and the line below it says why: at least 80 % in the H5P exercise "Practice: The leaf" is needed.
+3. The rule in the settings of an activity: the H5P exercise, the part of it that counts, here the whole activity, and the smallest percentage, 80.
+4. The learner has finished the H5P exercise. Four of five questions are correct, the result is saved, and the list shows the score of each question.
+5. The same course after the exercise: Chapter 2 is no longer locked and can be opened like every other activity.
+6. A stricter rule: only one question of the H5P exercise counts, "Which pigment absorbs most light in a leaf?", and it has to be answered with 100 percent.
 
 ## Tags
 
