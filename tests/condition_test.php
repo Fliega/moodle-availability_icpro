@@ -192,4 +192,137 @@ final class condition_test extends \advanced_testcase {
         $this->assertSame(['', 'q'], array_column($list[0]['parts'], 'id'));
         $this->assertSame([[]], $method->invoke(new frontend(), $this->course, $this->h5p));
     }
+
+    /**
+     * The grade of an essay opens what waits for this question, not the hand-in.
+     */
+    public function test_graded_essay(): void {
+        $generator = $this->getDataGenerator()->get_plugin_generator('local_icpro');
+        $this->h5p = $generator->activity(
+            $this->course,
+            $generator->question_set([
+                $generator->truefalse('q'),
+                $generator->part('H5P.Essay', ['taskDescription' => 'Leaf'], 'e'),
+            ]),
+            ['shield' => 1, 'manual' => 1]
+        );
+        $page = $this->page([$this->data('e', 'score', 60)]);
+        $this->setUser($this->student);
+        $config = config::get((int) $this->h5p->id);
+        $token = \local_icpro\local\session::open($config, (int) $this->student->id)->token;
+        (new \local_icpro\local\submission_service($this->h5p, $config))->submit(
+            $token,
+            'first',
+            $generator->statements(['q' => 'true', 'e' => 'Green']),
+            5
+        );
+        $this->assertFalse($this->is_open($page));
+        $this->setAdminUser();
+        $answer = current(\local_icpro\gradebook\rubric_grader::answers($this->h5p, false));
+        \local_icpro\gradebook\rubric_grader::grade($this->h5p, (int) $answer->id, [], 50, '');
+        $this->assertFalse($this->is_open($page));
+        \local_icpro\gradebook\rubric_grader::grade($this->h5p, (int) $answer->id, [], 70, '');
+        $this->assertTrue($this->is_open($page));
+    }
+
+    /**
+     * When the H5P is really deleted, the page stays closed for everybody, and the text says why.
+     */
+    public function test_deleted_activity(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/course/lib.php');
+        $pages = [$this->page([$this->data('q')]), $this->page([$this->data('q')], tree::OP_NOT_AND)];
+        milestones::reached($this->h5p->id, (int) $this->student->id, 'q', 1);
+        $this->assertSame([true, false], array_map([$this, 'is_open'], $pages));
+        course_delete_module($this->h5p->id);
+        // Newer versions of Moodle note that this function has moved.
+        $this->resetDebugging();
+        $this->assertSame([false, false], array_map([$this, 'is_open'], $pages));
+        $modinfo = get_fast_modinfo($this->course, $this->student->id);
+        $information = (new info_module($modinfo->get_cm($pages[0]->cmid)))->get_full_information($modinfo);
+        $this->assertStringContainsString(
+            get_string('missing', 'availability_icpro'),
+            \core_availability\info::format_info($information, $this->course)
+        );
+        // Nothing is left to choose, so the condition is not offered.
+        $method = new \ReflectionMethod(frontend::class, 'allow_add');
+        $method->setAccessible(true);
+        $this->assertFalse($method->invoke(new frontend(), $this->course));
+    }
+
+    /**
+     * An H5P of another course does not open anything, whatever was reached there.
+     */
+    public function test_activity_of_another_course(): void {
+        $page = $this->page([$this->data()]);
+        $here = $this->course;
+        $this->course = $this->getDataGenerator()->create_course();
+        $foreign = $this->page([$this->data()]);
+        milestones::reached($this->h5p->id, (int) $this->student->id, '', 1);
+        $this->getDataGenerator()->enrol_user($this->student->id, $this->course->id);
+        $this->assertFalse($this->is_open($foreign));
+        $this->course = $here;
+        $this->assertTrue($this->is_open($page));
+    }
+
+    /**
+     * Texts for each kind of condition. Parts of a hidden activity, and parts that are gone, keep their names to themselves.
+     */
+    public function test_texts(): void {
+        $describe = function (\stdClass $data, string $operator = tree::OP_AND): string {
+            $page = $this->page([$data], $operator);
+            get_fast_modinfo(0, 0, true);
+            $modinfo = get_fast_modinfo($this->course, $this->student->id);
+            $information = (new info_module($modinfo->get_cm($page->cmid)))->get_full_information($modinfo);
+            return html_to_text(\core_availability\info::format_info($information, $this->course), 0, false);
+        };
+        $this->setUser($this->student);
+        $this->assertStringContainsString('at least 80 % of the video in Film A & B', $describe($this->data('', 'watched', 80)));
+        $this->assertStringContainsString('less than 80 % of the video in Film A & B', $describe(
+            $this->data('', 'watched', 80),
+            tree::OP_NOT_AND
+        ));
+        $this->assertStringContainsString('at least 85 % in "one question" of Film A & B', $describe($this->data('gone')));
+        set_coursemodule_visible($this->h5p->id, 0);
+        $this->assertStringNotContainsString('water', $describe($this->data('q')));
+    }
+
+    /**
+     * A single page is restored in another course without its H5P: it stays closed, and the log of the restore names it.
+     */
+    public function test_restored_without_the_activity(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/backup/util/includes/backup_includes.php');
+        require_once($CFG->dirroot . '/backup/util/includes/restore_includes.php');
+        $page = $this->page([$this->data('q')]);
+        $backup = new \backup_controller(
+            \backup::TYPE_1ACTIVITY,
+            $page->cmid,
+            \backup::FORMAT_MOODLE,
+            \backup::INTERACTIVE_NO,
+            \backup::MODE_IMPORT,
+            get_admin()->id
+        );
+        $id = $backup->get_backupid();
+        $backup->execute_plan();
+        $backup->destroy();
+        $this->course = $this->getDataGenerator()->create_course();
+        $this->getDataGenerator()->enrol_user($this->student->id, $this->course->id);
+        $restore = new \restore_controller(
+            $id,
+            $this->course->id,
+            \backup::INTERACTIVE_NO,
+            \backup::MODE_IMPORT,
+            get_admin()->id,
+            \backup::TARGET_CURRENT_ADDING
+        );
+        $restore->execute_precheck();
+        $restore->execute_plan();
+        $restore->destroy();
+        $cms = get_fast_modinfo($this->course)->get_instances_of('page');
+        $new = reset($cms);
+        $this->assertSame(0, json_decode($new->availability)->c[0]->cm);
+        milestones::reached($this->h5p->id, (int) $this->student->id, 'q', 1);
+        $this->assertFalse($this->is_open((object) ['cmid' => $new->id]));
+    }
 }

@@ -34,21 +34,22 @@ Under *Restrict access* of the waiting activity, choose *Add restriction...* and
 
 ### Install
 
-Moodle 4.5 to 5.3. Install Interactive Content Pro 1.0.0 or later first, then upload the
+Moodle 4.5 to 5.3. Install Interactive Content Pro 1.0.2 or later first, then upload the
 [ZIP](https://github.com/Fliega/moodle-availability_icpro/releases) under *Site administration > Plugins > Install plugins*. By hand,
 the folder is `availability/condition/icpro` (from 5.1 `public/availability/condition/icpro`).
 
 ## Quality
 
 <details>
-<summary>6 unit tests and one browser test from the form to the open page. Not tried in the Moodle app, Firefox or Safari.</summary>
+<summary>11 unit tests and two browser tests from the form to the open page. Not tried in the Moodle app, Firefox or Safari.</summary>
 
 <br>
 
-| What | How much (version 1.0.0) |
+| What | How much (version 1.0.1) |
 |---|---|
-| Unit tests | 6 tests with 34 checks, on Moodle 4.5 and 5.3 with PostgreSQL |
-| Browser tests | 1 scenario with 35 steps in Chrome, on Moodle 4.5 and 5.3 |
+| Unit tests | 11 tests with 59 checks, on Moodle 4.5 and 5.3, each with PostgreSQL and MariaDB |
+| Browser tests | 2 scenarios with 69 steps in Chrome, on Moodle 4.5 and 5.3 |
+| JavaScript tests | 7 tests of the form |
 
 These are small numbers for a small plugin. Try it on your own site first; the [test plan](docs/TEST_PLAN.md) shows how.
 

@@ -18,6 +18,7 @@ Copy this file before you tick anything. The number of a case never changes. New
 |---|---|---|
 | Unit tests | `vendor/bin/phpunit --testsuite availability_icpro_testsuite` | OK, no failures |
 | Browser | `php admin/tool/behat/cli/run.php --tags=@availability_icpro` | all scenarios passed |
+| JavaScript | `node --test 'tests/js/*.test.mjs'` in the folder of the plugin, Node 22.15 or newer | all tests passed |
 
 ## Cases
 
@@ -34,6 +35,14 @@ Copy this file before you tick anything. The number of a case never changes. New
 - [ ] TP-09 Use an activity named "Leaves & roots". The name looks the same in the form and on the course page.
 - [ ] TP-10 Open the participants or the grader report of a course with many learners. Nothing gets slow.
 - [ ] TP-11 Use the form with the keyboard only, and at 390 pixels.
+- [ ] TP-13 Restrict to 60 % in an essay question. It stays closed after handing in and after a grade of 50 %, and opens after 70 %.
+  (Unit test)
+- [ ] TP-14 Restrict to one question, then exchange the H5P for another file. Open the settings of the restricted page: the part is
+  "one question", and saving does not change the restriction. (JavaScript test)
+- [ ] TP-15 Copy only "Next chapter" into another course, without its H5P. It stays closed there, and the text says that the activity
+  no longer exists. (Unit test)
+- [ ] TP-16 A question is named "Is p<0.05 small?". The menu *Part of the H5P* shows the whole name. (JavaScript test)
+- [ ] TP-17 Ada reaches 100 % in an H5P of another course. A page that names this H5P in its condition stays closed. (Unit test)
 
 ## How to find a bug
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- After the H5P was exchanged, saving the settings of a restricted activity turned "one question" into "whole activity" without
+  a word. The form now keeps the old choice and shows it as "one question".
+
 ## 1.0.0
 
 First release.

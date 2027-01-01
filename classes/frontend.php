@@ -32,7 +32,8 @@ class frontend extends \core_availability\frontend {
 
     #[\Override]
     protected function get_javascript_strings() {
-        return ['error_activity', 'error_percent', 'kind', 'kind_score', 'kind_watched', 'label_min', 'part', 'title'];
+        return ['error_activity', 'error_percent', 'kind', 'kind_score', 'kind_watched', 'label_min', 'part', 'somepart',
+            'title'];
     }
 
     #[\Override]

@@ -55,11 +55,17 @@ M.availability_icpro.form.find = function(id) {
 M.availability_icpro.form.showParts = function(node, chosen) {
     var menu = node.one('select[name=part]').getDOMNode();
     var activity = this.find(parseInt(node.one('select[name=cm]').get('value'), 10));
+    var known = !chosen;
     menu.options.length = 0;
     Y.each(activity ? activity.parts : [], function(part) {
         // The names are plain text from the package.
         menu.add(new window.Option(part.name, part.id, false, part.id === chosen));
+        known = known || part.id === chosen;
     });
+    if (activity && !known) {
+        // The H5P was replaced. Without this entry, saving the form would ask for the whole activity instead.
+        menu.add(new window.Option(M.util.get_string('somepart', 'availability_icpro'), chosen, false, true));
+    }
     menu.disabled = !activity;
 };
 
